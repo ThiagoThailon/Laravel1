@@ -12,7 +12,11 @@ class TarefaController extends Controller
      */
     public function index()
     {
-        return inertia('tasks/Tarefa');
+        return $tarefas = Tarefa::all();
+        
+        return inertia('tasks/Tarefa', [
+            'tarefas' => $tarefas
+        ]);
     }
 
     /**
@@ -30,12 +34,12 @@ class TarefaController extends Controller
     {
         $request->validate([
             'titulo' => 'required|string|max:255',
-            'descricao' => 'required|string',   
+           
         ]);
 
         Tarefa::create([
             'titulo' => $request->titulo,
-            'descricao' => $request->descricao
+            
         ]);
 
         return redirect()->route('dashboard');

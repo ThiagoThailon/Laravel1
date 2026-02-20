@@ -19,11 +19,11 @@ Route::get('dashboard', function () {
 
 Route::middleware(['auth', 'verified'])->group(function(){
 
-    Route::post('/tarefas', [TarefaController::class, 'store'])
+    Route::post('/criar-tarefa', [TarefaController::class, 'store'])
         ->name('tarefas.store');
            
-    Route::get('/tasks', [TarefaController::class, 'index']);
-         })->name('tasks');
+    Route::get('/tarefas', [TarefaController::class, 'index']);
+         })->name('tarefas.index');
     
     
 

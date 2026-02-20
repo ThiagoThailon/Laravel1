@@ -10,7 +10,7 @@ class Tarefa extends Model
 
     protected $fillable = [
         'titulo',
-        'descricao',
+        'status ',
     ];
 
     public function user()

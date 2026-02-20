@@ -4,12 +4,17 @@ import { Head, useForm } from '@inertiajs/vue3';
 
 const form = useForm({
     titulo: '',
-    descricao: '',
+   
 });
 
 function submit() {
-    form.post('/tarefas');
-    form.reset();
+    form.post('/criar-tarefa', {
+        onSuccess: () => {
+            form.reset();
+            
+        },
+    });
+    
 }
 </script>
 
@@ -18,9 +23,9 @@ function submit() {
 
     <form @submit.prevent="submit">
         <label for="titulo">Titulo</label>
-        <input type="text"  id="titulo" v-model="form.titulo"  >
-        <label for="descricao">Descrição</label>
-        <textarea name="descricao" id="descricao" v-model="form.descricao">Descrição</textarea>
+        <input type="text"  id="titulo" v-model="form.titulo" maxlength="30"  >
+        
+
         <button type="submit">Enviar</button>
 
     </form>

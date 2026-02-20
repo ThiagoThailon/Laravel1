@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('tarefas', function (Blueprint $table) {
             $table->id();
             $table->string('titulo');
-            $table->text("descricao");
+            $table->text("status")->default('pendente');
             $table->timestamps();
         });
     }
